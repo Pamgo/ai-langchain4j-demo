@@ -16,7 +16,7 @@ class LegalPromptTests {
     @Test
     void contextLoads() {
     }
- 
+
     @Test
     void testChatMemory() {
         /*String result = legalAssistant.askLegalQuestion(LegalParam.builder()
