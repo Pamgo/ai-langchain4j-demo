@@ -15,13 +15,13 @@ langchain4j:
     dashscope:
       chat-model:
         model-name: qwen-max
-        api-key:
+        api-key: sk-f0a6a3db46664b33ad62ab085e423d41
       streaming-chat-model:
         model-name: qwen-max
-        api-key:
+        api-key: sk-f0a6a3db46664b33ad62ab085e423d41
       embedding-model:
         model-name: text-embedding-v4
-        api-key: 
+        api-key: sk-f0a6a3db46664b33ad62ab085e423d41
 
 mybatis-plus:
   configuration:
