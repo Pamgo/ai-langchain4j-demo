@@ -20,8 +20,8 @@ public class LostRegTools {
     @Autowired
     private LostRegMapper lostRegMapper;
 
-    @Tool(value = "根据手机号获取用户登记丢失物品信息",name = "根据手机号获取用户登记丢失物品信息")
-    public List<LostReg> getLostRegListByPhone(@P("用户手机号") String phone) {
+    @Tool(value = "根据手机号获取用户登记丢失物品信息",name = "toolGetLostRegListByPhone")
+    public List<LostReg> toolGetLostRegListByPhone(@P("用户手机号") String phone) {
         QueryWrapper<LostReg> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("phone", phone);
         return lostRegMapper.selectList(queryWrapper);

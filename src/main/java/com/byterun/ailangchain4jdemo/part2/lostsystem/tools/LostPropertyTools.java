@@ -18,8 +18,8 @@ public class LostPropertyTools {
     @Autowired
     private LostPropertyMapper lostPropertyMapper;
 
-    @Tool(value = "根据手机号查询物品登记信息", name = "根据手机号查询物品登记信息")
-    public List<LostProperty> getLostPropertyListByPhone(@P("用户手机号") String phone) {
+    @Tool(value = "根据手机号查询物品登记信息", name = "toolGetLostPropertyListByPhone")
+    public List<LostProperty> toolGetLostPropertyListByPhone(@P("用户手机号") String phone) {
         log.info("根据手机号查询物品登记信息，手机号：{}", phone);
         QueryWrapper<LostProperty> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("phone", phone);

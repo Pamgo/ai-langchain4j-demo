@@ -21,7 +21,7 @@ public class LostChatMemoryService extends ServiceImpl<LostRegChatHistoryMapper,
         Page<LostRegChatHistory> page = new Page<>(pageParam.getPageIndex(), pageParam.getPageSize());
         LambdaQueryWrapper<LostRegChatHistory> wrapper = Wrappers.lambdaQuery();
         wrapper.eq(LostRegChatHistory::getSessionId, sessionId);
-        wrapper.eq(LostRegChatHistory::getRole, 0);
+        //wrapper.eq(LostRegChatHistory::getRole, 0);
         wrapper.orderByDesc(LostRegChatHistory::getCreateTime);
         return this.page(page, wrapper);
     }

@@ -22,8 +22,8 @@ public class LostRegChatHistoryTools {
     @Autowired
     private LostRegChatHistoryMapper lostRegChatHistoryMapper;
 
-    @Tool(value = "获取用户会话历史记录",name = "获取用户会话历史记录")
-    public List<ChatHistory> getChatHistory(@P("sessionId") String sessionId) {
+    @Tool(value = "获取用户会话历史记录",name = "toolGetRegChatHistory")
+    public List<ChatHistory> toolGetRegChatHistory(@P("sessionId") String sessionId) {
 
         log.info("获取用户会话历史记录：{}", sessionId);
         QueryWrapper<LostRegChatHistory> queryWrapper = new QueryWrapper<>();
