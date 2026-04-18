@@ -1,8 +1,8 @@
 package com.byterun.ailangchain4jdemo;
 
 import cn.hutool.json.JSONUtil;
-import com.byterun.ailangchain4jdemo.part2.datatype.DefaultPromptAssistant;
-import com.byterun.ailangchain4jdemo.part2.datatype.UserDataType;
+import com.byterun.ailangchain4jdemo.part1.datatype.DefaultPromptAssistant;
+import com.byterun.ailangchain4jdemo.part1.datatype.UserDataType;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

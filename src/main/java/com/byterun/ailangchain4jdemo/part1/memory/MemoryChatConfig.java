@@ -27,7 +27,6 @@ public class MemoryChatConfig {
         return (memoryId) -> MessageWindowChatMemory.builder()
                 .id(memoryId)
                 .chatMemoryStore(new InMemoryChatMemoryStore()) // 设置消息存储
-                .chatMemoryStore(mySqlChatMemoryStore)
                 .maxMessages(10)
                 .build();
     }

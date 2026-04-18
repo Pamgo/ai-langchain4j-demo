@@ -1,4 +1,4 @@
-package com.byterun.ailangchain4jdemo.part3.legal;
+package com.byterun.ailangchain4jdemo.part2.legal;
 
 import dev.langchain4j.model.input.structured.StructuredPrompt;
 import lombok.Builder;

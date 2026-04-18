@@ -1,4 +1,4 @@
-package com.byterun.ailangchain4jdemo.part2.datatype;
+package com.byterun.ailangchain4jdemo.part1.datatype;
 
 import dev.langchain4j.model.output.structured.Description;
 import lombok.Data;

@@ -10,23 +10,28 @@ server:
   port: 8081
   servlet:
     context-path: /api
+    encoding:
+      charset: utf-8
+      force: true
+      enabled: true
 langchain4j:
   community:
     dashscope:
       chat-model:
         model-name: qwen-max
-        api-key:
+        api-key: sk-e55e450a2b60448a915e971fb6fb5276
       streaming-chat-model:
-        model-name: qwen-max
-        api-key:
+        model-name: qwq-32b
+        api-key: sk-e55e450a2b60448a915e971fb6fb5276
       embedding-model:
         model-name: text-embedding-v4
-        api-key:
+        api-key: sk-e55e450a2b60448a915e971fb6fb5276
 
 mybatis-plus:
   configuration:
     # MyBatis 配置
     map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
     # 全局配置
     db-config:
