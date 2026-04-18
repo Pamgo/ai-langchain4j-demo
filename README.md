@@ -37,69 +37,70 @@
 - **Spring WebFlux** - 响应式编程支持
 
 ## 📁 项目结构
+```
 ai-langchain4j-demo/
-├── pom.xml                              # Maven 依赖配置
+├── pom.xml
 │
 ├── src/
 │   └── main/
 │       ├── java/
 │       │   └── com/byterun/ailangchain4jdemo/
 │       │       │
-│       │       ├── common/              # 通用组件
-│       │       │   ├── PageParam.java   # 分页参数
-│       │       │   └── R.java           # 统一返回结果
+│       │       ├── common/                      # 通用组件
+│       │       │   ├── PageParam.java           # 分页参数
+│       │       │   └── R.java                   # 统一返回结果
 │       │       │
-│       │       ├── config/              # 配置类
-│       │       ├── mapper/              # Mapper 接口
-│       │       ├── model/               # 数据模型
+│       │       ├── config/                      # 配置类
+│       │       ├── mapper/                      # Mapper 接口
+│       │       ├── model/                       # 数据模型
 │       │       │
-│       │       ├── part1/               # Part 1: LangChain4j 基础示例
-│       │       │   ├── datatype/        # 数据类型示例
-│       │       │   ├── memory/          # 记忆管理示例
-│       │       │   ├── prompt/          # Prompt 工程示例
+│       │       ├── part1/                       # Part 1: LangChain4j 基础示例
+│       │       │   ├── datatype/                # 数据类型示例
+│       │       │   ├── memory/                  # 记忆管理示例
+│       │       │   ├── prompt/                  # Prompt 工程示例
 │       │       │   │   ├── MemoryPromptAssistant.java
 │       │       │   │   └── MySqlAssistantPromptProvider.java
-│       │       │   └── tools/           # 工具调用示例
+│       │       │   └── tools/                   # 工具调用示例
 │       │       │
-│       │       └── part2/               # Part 2: 实际应用场景
+│       │       └── part2/                       # Part 2: 实际应用场景
 │       │           │
-│       │           ├── lostsystem/      # 失物招领系统 ⭐核心模块
-│       │           │   ├── LostController.java          # 控制器
-│       │           │   ├── aop/                         # 切面处理
-│       │           │   ├── assistant/                   # AI 助手接口
-│       │           │   │   ├── LostIntentionAiAssistant.java  # 意图识别
-│       │           │   │   ├── LostRegAiAssistant.java        # 失物登记
-│       │           │   │   └── LostPropertyAssistant.java     # 失物查询
-│       │           │   ├── bean/                        # 数据传输对象
-│       │           │   ├── config/                      # 模块配置
-│       │           │   ├── mapper/                      # 数据访问层
-│       │           │   ├── model/                       # 实体类
-│       │           │   ├── output/                      # AI 输出模型
-│       │           │   ├── service/                     # 服务层
+│       │           ├── lostsystem/              # 失物招领系统 ⭐核心模块
+│       │           │   ├── LostController.java
+│       │           │   ├── aop/                 # 切面处理
+│       │           │   ├── assistant/           # AI 助手接口
+│       │           │   │   ├── LostIntentionAiAssistant.java   # 意图识别
+│       │           │   │   ├── LostRegAiAssistant.java         # 失物登记
+│       │           │   │   └── LostPropertyAssistant.java      # 失物查询
+│       │           │   ├── bean/                # 数据传输对象
+│       │           │   ├── config/              # 模块配置
+│       │           │   ├── mapper/              # 数据访问层
+│       │           │   ├── model/               # 实体类
+│       │           │   ├── output/              # AI 输出模型
+│       │           │   ├── service/             # 服务层
 │       │           │   │   ├── AiChatService.java
 │       │           │   │   └── LostChatMemoryService.java
-│       │           │   └── tools/                       # AI 工具类
-│       │           │       ├── LostRegChatHistoryTools.java  # 聊天历史查询
-│       │           │       ├── LostRegTools.java             # 失物登记工具
-│       │           │       └── LostPropertyTools.java        # 失物查询工具
+│       │           │   └── tools/               # AI 工具类
+│       │           │       ├── LostRegChatHistoryTools.java   # 聊天历史查询
+│       │           │       ├── LostRegTools.java              # 失物登记工具
+│       │           │       └── LostPropertyTools.java         # 失物查询工具
 │       │           │
-│       │           ├── legal/            # 法律问答系统
+│       │           ├── legal/                    # 法律问答系统
 │       │           │   ├── LegalByPromptAssistant.java
 │       │           │   └── LegalParam.java
 │       │           │
-│       │           └── product/          # 商品查询系统
+│       │           └── product/                  # 商品查询系统
 │       │               ├── ProductByToolsAssistant.java
 │       │               ├── ProductInfo.java
 │       │               └── ProductTools.java
 │       │
 │       └── resources/
-│           ├── application.yml           # 应用配置文件
-│           ├── intention-prompt.txt      # 意图识别 Prompt
-│           ├── lostreg-prompt.txt        # 失物登记 Prompt
-│           ├── lostproperty-prompt.txt   # 失物查询 Prompt
-│           ├── part1-prompt.txt          # Part1 Prompt 模板
-│           └── part1-prompt2.txt         # Part1 Prompt 模板2
-
+│           ├── application.yml
+│           ├── intention-prompt.txt
+│           ├── lostreg-prompt.txt
+│           ├── lostproperty-prompt.txt
+│           ├── part1-prompt.txt
+│           └── part1-prompt2.txt
+```
 
 ## ✨ 核心功能
 
@@ -113,6 +114,7 @@ ai-langchain4j-demo/
 - **数据持久化**: 自动将登记的失物信息保存到数据库
 
 #### 工作流程
+```
 用户输入
     │
     ▼
@@ -152,5 +154,6 @@ ai-langchain4j-demo/
             │
             ▼
         提示仅支持失物招领相关功能
+```
 
 
