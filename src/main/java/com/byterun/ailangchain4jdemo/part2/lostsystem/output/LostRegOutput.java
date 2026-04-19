@@ -4,7 +4,7 @@ import dev.langchain4j.model.output.structured.Description;
 import lombok.Data;
 
 /**
- * 再大模型进行丢失登记的时候，我希望大模型返回什么信息
+ * 再大模型进行丢失登记的时候，我希望大模型返回什么信息，丢失物品登记信息
  */
 @Data
 public class LostRegOutput {

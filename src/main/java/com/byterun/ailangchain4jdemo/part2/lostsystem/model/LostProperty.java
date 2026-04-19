@@ -17,6 +17,9 @@ public class LostProperty extends BaseModel {
     /**失物id*/
     @TableId(value = "id",type = IdType.AUTO)
     private Integer id;
+    /**会话id*/
+    @TableField("session_id")
+    private String sessionId;
     /**捡到失物的用户姓名*/
     @TableField("username")
     private String username;

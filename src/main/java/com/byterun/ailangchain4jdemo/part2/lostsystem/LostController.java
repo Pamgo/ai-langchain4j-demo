@@ -3,10 +3,13 @@ package com.byterun.ailangchain4jdemo.part2.lostsystem;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.byterun.ailangchain4jdemo.common.PageParam;
 import com.byterun.ailangchain4jdemo.common.R;
+import com.byterun.ailangchain4jdemo.part2.lostsystem.assistant.LostIntentionAiAssistant;
 import com.byterun.ailangchain4jdemo.part2.lostsystem.bean.ChatHistory;
+import com.byterun.ailangchain4jdemo.part2.lostsystem.model.LostProperty;
 import com.byterun.ailangchain4jdemo.part2.lostsystem.model.LostRegChatHistory;
 import com.byterun.ailangchain4jdemo.part2.lostsystem.service.AiChatService;
 import com.byterun.ailangchain4jdemo.part2.lostsystem.service.LostChatMemoryService;
+import com.byterun.ailangchain4jdemo.part2.lostsystem.service.LostChatPropertyService;
 import jakarta.servlet.http.PushBuilder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -17,11 +20,11 @@ import reactor.core.publisher.Flux;
 @RequestMapping("/lost")
 @RestController
 public class LostController {
-    //private final LostIntentionAiAssistant lostIntentionAiAssistant;
+    private final LostIntentionAiAssistant lostIntentionAiAssistant;
     private final AiChatService aiChatService;
     private final LostChatMemoryService lostChatMemoryService;
+    private final LostChatPropertyService lostChatPropertyService;
 
-/*
     @GetMapping("/chat")
     public String chat(@RequestParam("userId") String userId,
                        @RequestParam("message") String message) {
@@ -33,7 +36,6 @@ public class LostController {
                                    @RequestParam("message") String message) {
         return lostIntentionAiAssistant.chatStream(userId, message);
     }
-*/
 
     /**
      *  测试例子：
@@ -61,5 +63,11 @@ public class LostController {
     public void clearChatHistory(@RequestParam("sessionId") String sessionId,
                                  @RequestParam(value = "historyId", required = false) String historyId) {
         lostChatMemoryService.clearChatHistory(sessionId,historyId);
+    }
+
+    @GetMapping("/getLostPropertyPagelist")
+    public R<IPage<LostProperty>> getLostPropertyPagelist(@RequestParam("sessionId") String sessionId,
+                                                          PageParam pageParam) {
+        return R.success(lostChatPropertyService.getLostPropertyPagelist(sessionId, pageParam));
     }
 }

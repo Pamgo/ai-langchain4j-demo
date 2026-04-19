@@ -10,6 +10,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.byterun.ailangchain4jdemo.common.PageParam;
 import com.byterun.ailangchain4jdemo.part2.lostsystem.bean.ChatHistory;
 import com.byterun.ailangchain4jdemo.part2.lostsystem.mapper.LostRegChatHistoryMapper;
+import com.byterun.ailangchain4jdemo.part2.lostsystem.model.LostProperty;
 import com.byterun.ailangchain4jdemo.part2.lostsystem.model.LostRegChatHistory;
 import org.apache.catalina.User;
 import org.springframework.stereotype.Service;
@@ -35,4 +36,5 @@ public class LostChatMemoryService extends ServiceImpl<LostRegChatHistoryMapper,
         }
         this.baseMapper.delete(queryWrapper);
     }
+
 }

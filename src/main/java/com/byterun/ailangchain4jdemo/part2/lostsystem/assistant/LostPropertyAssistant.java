@@ -1,6 +1,7 @@
 package com.byterun.ailangchain4jdemo.part2.lostsystem.assistant;
 
 import com.byterun.ailangchain4jdemo.part2.lostsystem.config.ChatConfig;
+import com.byterun.ailangchain4jdemo.part2.lostsystem.output.LostPropertyOutput;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
@@ -17,5 +18,5 @@ public interface LostPropertyAssistant {
 
     @SystemMessage(fromResource = "lostproperty-prompt.txt")
     @UserMessage("当前sessionId:{{sessionId}};用户消息:{{message}}")
-    Flux<String> regProperty(@V("sessionId") String sessionId, @V("message") String message);
+    LostPropertyOutput regProperty(@V("sessionId") String sessionId, @V("message") String message);
 }

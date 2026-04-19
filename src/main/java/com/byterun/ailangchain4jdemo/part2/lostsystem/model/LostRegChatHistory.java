@@ -15,7 +15,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class LostRegChatHistory extends BaseModel {
     @TableId(type = IdType.AUTO, value = "id")
-    private String id;
+    private Integer id;
     @TableField("session_id")
     private String sessionId;
     @TableField("role")

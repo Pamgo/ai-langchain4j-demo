@@ -12,6 +12,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/**
+ * 捡到物品登记查询
+ */
 @Slf4j
 @Component("lostPropertyTools")
 public class LostPropertyTools {

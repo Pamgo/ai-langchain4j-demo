@@ -1,4 +1,3 @@
-/*
 package com.byterun.ailangchain4jdemo.part2.lostsystem.assistant;
 
 import com.byterun.ailangchain4jdemo.part2.lostsystem.output.IntentionOutput;
@@ -13,8 +12,7 @@ import reactor.core.publisher.Flux;
 @AiService(wiringMode = AiServiceWiringMode.EXPLICIT,
         chatModel = "myQwenChatModel",
         streamingChatModel = "qwenStreamingChatModel",
-        chatMemoryProvider = "lostChatMemoryProvider",
-        tools = {"testTools"})
+        chatMemoryProvider = "lostChatMemoryProvider")
 @SystemMessage(fromResource = "intention-prompt.txt")
 public interface LostIntentionAiAssistant {
 
@@ -24,4 +22,3 @@ public interface LostIntentionAiAssistant {
     @UserMessage("当前sessionId:{{sessionId}};用户消息:{{message}}")
     IntentionOutput intention(@V("sessionId") String sessionId, @V("message") String message);
 }
-*/

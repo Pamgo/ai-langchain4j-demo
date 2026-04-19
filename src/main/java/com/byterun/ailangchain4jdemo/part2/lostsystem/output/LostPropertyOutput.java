@@ -3,10 +3,15 @@ package com.byterun.ailangchain4jdemo.part2.lostsystem.output;
 import dev.langchain4j.model.output.structured.Description;
 import lombok.Data;
 
+/**
+ * 捡到物品登记信息
+ */
 @Data
 public class LostPropertyOutput {
     @Description("大模型对用户的输出")
     private String output;
+    @Description("会话id")
+    private String sessionId;
     @Description("用户姓名")
     private String username;
     @Description("用户手机号")
