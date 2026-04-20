@@ -1,11 +1,13 @@
 package com.byterun.ailangchain4jdemo.part2.lostsystem.output;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import dev.langchain4j.model.output.structured.Description;
 import lombok.Data;
 
 /**
  * 捡到物品登记信息
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 @Data
 public class LostPropertyOutput {
     @Description("大模型对用户的输出")
