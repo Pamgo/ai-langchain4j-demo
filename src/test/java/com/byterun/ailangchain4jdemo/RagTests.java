@@ -1,6 +1,7 @@
 package com.byterun.ailangchain4jdemo;
 
 import com.byterun.ailangchain4jdemo.part1.rag.MyAnswerSplit;
+import com.byterun.ailangchain4jdemo.part2.taobao.TaobaoAssistant;
 import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.document.DocumentParser;
 import dev.langchain4j.data.document.DocumentSplitter;
@@ -105,13 +106,14 @@ class RagTests {
     }
 
     @Test
-    void testAnswerRag() {
+    void testStoreTaobaoRag() {
         // 创建文档解析器
         DocumentParser documentParser = new TextDocumentParser();
         // 加载并解析文档
-        Document document = ClassPathDocumentLoader.loadDocument("rag-chinese-answer.md", documentParser);
+        Document document = ClassPathDocumentLoader.loadDocument("rag-taobao.md", documentParser);
         // 创建文档分割器
-        DocumentSplitter documentSplitter = new MyAnswerSplit();
+        //DocumentSplitter documentSplitter = new MyAnswerSplit();
+        DocumentByParagraphSplitter documentSplitter = new DocumentByParagraphSplitter(50, 30);
         // 分割文档
         List<TextSegment> textSegments = documentSplitter.split(document);
         // 将分割的文档进行向量转化
@@ -122,8 +124,8 @@ class RagTests {
     }
 
     @Test
-    void embeddingStoreSearchAnswer() {
-        Response<Embedding> embed = embeddingModel.embed("关文学常识的表述出现在哪一题中");
+    void embeddingStoreSearchTaobao() {
+        Response<Embedding> embed = embeddingModel.embed("多久可以发货");
         EmbeddingSearchRequest searchRequest = EmbeddingSearchRequest.builder()
                 .queryEmbedding(embed.content())
                 .minScore(0.5)
@@ -132,5 +134,13 @@ class RagTests {
         EmbeddingMatch<TextSegment> match = searchResult.matches().get(0);
         System.out.println(match.score());
         System.out.println(match.embedded().text());
+    }
+
+    @Autowired
+    private TaobaoAssistant taobaoAssistant;
+    @Test
+    void embeddingStoreSearchTaobaoAiService() {
+        String result = taobaoAssistant.search("1", "我现在下单的话，多久发货，具体是什么日期");
+        System.out.println(result);
     }
 }

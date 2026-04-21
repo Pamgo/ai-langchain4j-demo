@@ -16,6 +16,8 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 
+import java.util.List;
+
 @RequiredArgsConstructor
 @RequestMapping("/lost")
 @RestController
@@ -69,5 +71,15 @@ public class LostController {
     public R<IPage<LostProperty>> getLostPropertyPagelist(@RequestParam("sessionId") String sessionId,
                                                           PageParam pageParam) {
         return R.success(lostChatPropertyService.getLostPropertyPagelist(sessionId, pageParam));
+    }
+
+    @GetMapping("/embeddingIndex")
+    public String embeddingIndex() {
+        return aiChatService.embeddingIndex();
+    }
+
+    @GetMapping("/embeddingQuery")
+    public List<String> embeddingQuery(@RequestParam("message") String message) {
+        return aiChatService.embeddingQuery(message);
     }
 }

@@ -13,10 +13,15 @@ import reactor.core.publisher.Flux;
         chatModel = "myQwenChatModel",
         streamingChatModel = ChatConfig.QWEN_STREAM_BEAN,
         chatMemoryProvider = "lostChatMemoryProvider",
-        tools = {"lostRegChatHistoryTools","lostPropertyTools"})
+        tools = {"lostRegChatHistoryTools","lostPropertyTools",
+                "lostRegTools","queryLostItemTools"})
 public interface LostPropertyAssistant {
 
     @SystemMessage(fromResource = "lostproperty-prompt.txt")
     @UserMessage("当前sessionId:{{sessionId}};用户消息:{{message}}")
     LostPropertyOutput regProperty(@V("sessionId") String sessionId, @V("message") String message);
+
+    @SystemMessage(fromResource = "lostproperty-query-prompt.txt")
+    @UserMessage("当前sessionId:{{sessionId}};用户消息:{{message}}")
+    Flux<String> queryLostProperty(@V("sessionId") String sessionId, @V("message") String message);
 }
