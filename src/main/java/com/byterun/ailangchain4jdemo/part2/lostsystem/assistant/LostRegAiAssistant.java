@@ -19,5 +19,5 @@ import reactor.core.publisher.Flux;
 public interface LostRegAiAssistant {
 
     @UserMessage("当前sessionId:{{sessionId}};用户消息:{{message}}")
-    LostRegOutput lostReg(@V("sessionId") String sessionId, @V("message") String message);
+    LostRegOutput lostReg(@V("sessionId") @MemoryId String sessionId, @V("message") String message);
 }

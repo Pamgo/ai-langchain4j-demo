@@ -16,9 +16,9 @@ import reactor.core.publisher.Flux;
 @SystemMessage(fromResource = "intention-prompt.txt")
 public interface LostIntentionAiAssistant {
 
-    String chat(@MemoryId String id, @UserMessage String message);
-    Flux<String> chatStream(@MemoryId String id, @UserMessage String message);
+    String chat(@MemoryId String memoryId, @UserMessage String message);
+    Flux<String> chatStream(@MemoryId String memoryId, @UserMessage String message);
 
     @UserMessage("当前sessionId:{{sessionId}};用户消息:{{message}}")
-    IntentionOutput intention(@V("sessionId") String sessionId, @V("message") String message);
+    IntentionOutput intention(@V("sessionId")@MemoryId String sessionId, @V("message") String message);
 }
